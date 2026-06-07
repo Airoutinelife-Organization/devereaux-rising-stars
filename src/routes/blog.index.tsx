@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, Clock } from "lucide-react";
-import { posts } from "@/lib/posts";
+import { defaultPosts, getAllPosts, type Post } from "@/lib/posts";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
 
@@ -20,6 +21,8 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function Blog() {
+  const [posts, setPosts] = useState<Post[]>(defaultPosts);
+  useEffect(() => { setPosts(getAllPosts()); }, []);
   const [featured, ...rest] = posts;
   return (
     <>
