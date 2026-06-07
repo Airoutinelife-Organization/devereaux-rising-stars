@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Mail, MapPin, Calendar, Check } from "lucide-react";
+import { Mail, MapPin, Calendar, Check, Phone } from "lucide-react";
 import { toast } from "sonner";
 import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
 
