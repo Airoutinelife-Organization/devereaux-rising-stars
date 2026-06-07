@@ -33,9 +33,6 @@ export function SiteHeader() {
             <Phone className="size-3" />
             24/7 Concierge · (702) 919-6964
           </a>
-          <a href="mailto:booking@devereauxenigma.com" className="text-[0.65rem] tracking-[0.2em] uppercase text-muted-foreground hover:text-gold transition">
-            booking@devereauxenigma.com
-          </a>
           <a href="mailto:gb@devereauxrising.com" className="text-[0.65rem] tracking-[0.2em] uppercase text-muted-foreground hover:text-gold transition">
             gb@devereauxrising.com
           </a>
