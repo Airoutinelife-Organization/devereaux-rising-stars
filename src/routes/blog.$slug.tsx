@@ -61,8 +61,7 @@ function PostPage() {
   if (!resolved) return null;
   if (!post) return <NotFoundView />;
 
-  const others = (typeof window !== "undefined" ? getPost.toString && [] : [])
-  const allOthers = (post ? (require_others(slug)) : []);
+  const allOthers = getAllPosts().filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
     <>
