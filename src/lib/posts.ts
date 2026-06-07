@@ -142,7 +142,7 @@ interface PostNotification {
 function notifySubscribersOfNewPost(post: Post) {
   if (typeof window === "undefined") return;
   try {
-    const subs = listSubscribers();
+    const subs = getSubscribers();
     const existing: PostNotification[] = JSON.parse(
       window.localStorage.getItem(NOTIF_KEY) || "[]",
     );
