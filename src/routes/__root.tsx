@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
+import { KassandraChat } from "../components/KassandraChat";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -123,6 +124,7 @@ function RootComponent() {
         <SiteHeader />
         <main className="flex-1"><Outlet /></main>
         <SiteFooter />
+        <KassandraChat />
         <Toaster theme="dark" position="bottom-center" />
       </div>
     </QueryClientProvider>
