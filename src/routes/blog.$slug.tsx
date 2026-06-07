@@ -61,7 +61,7 @@ function PostPage() {
           </div>
 
           <div className="mt-12 prose-luxe space-y-7 text-lg leading-[1.8] text-foreground/85 font-serif">
-            {post.body.map((para, i) => (
+            {post.body.map((para: string, i: number) => (
               <p key={i} className={i === 0 ? "first-letter:font-display first-letter:text-6xl first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:text-gold-gradient" : ""}>
                 {para}
               </p>
