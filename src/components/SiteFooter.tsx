@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="container-luxe py-6 flex flex-col md:flex-row justify-between gap-3 text-[0.7rem] tracking-[0.25em] uppercase text-muted-foreground">
           <span>© {new Date().getFullYear()} The Devereaux Enigma</span>
-          <span>Crafted in the shadows · Las Vegas, NV</span>
+          <span>Crafted in the shadows · Las Vegas, NV · <Link to="/admin" className="hover:text-gold">The Study</Link></span>
         </div>
       </div>
     </footer>
