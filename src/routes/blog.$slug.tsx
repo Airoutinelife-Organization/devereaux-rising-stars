@@ -114,13 +114,6 @@ function PostPage() {
   );
 }
 
-function require_others(slug: string): Post[] {
-  if (typeof window === "undefined") return defaultPosts.filter((p) => p.slug !== slug).slice(0, 2);
-  // dynamic import-free read
-  const { getAllPosts } = require("@/lib/posts");
-  return (getAllPosts() as Post[]).filter((p) => p.slug !== slug).slice(0, 2);
-}
-
 function NotFoundView() {
   return (
     <section className="pt-40 pb-32 container-luxe max-w-2xl text-center">
