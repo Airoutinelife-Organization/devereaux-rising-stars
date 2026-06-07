@@ -36,6 +36,9 @@ export function SiteHeader() {
           <a href="mailto:booking@devereauxenigma.com" className="text-[0.65rem] tracking-[0.2em] uppercase text-muted-foreground hover:text-gold transition">
             booking@devereauxenigma.com
           </a>
+          <a href="mailto:gb@devereauxrising.com" className="text-[0.65rem] tracking-[0.2em] uppercase text-muted-foreground hover:text-gold transition">
+            gb@devereauxrising.com
+          </a>
         </div>
       </div>
       <header className={`fixed top-0 lg:top-8 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "bg-ink/85 backdrop-blur-xl border-b border-border" : "bg-transparent"}`}>
