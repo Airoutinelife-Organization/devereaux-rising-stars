@@ -23,7 +23,7 @@ export function SiteFooter() {
           <div className="eyebrow mb-4">Reservations</div>
           <ul className="space-y-2 text-sm">
             <li><Link to="/inquire" className="text-foreground/75 hover:text-gold">Private Events</Link></li>
-            <li><a href="mailto:booking@devereauxenigma.com" className="text-foreground/75 hover:text-gold">booking@devereauxenigma.com</a></li>
+            
             <li><a href="mailto:gb@devereauxrising.com" className="text-foreground/75 hover:text-gold">gb@devereauxrising.com</a></li>
             <li><a href="tel:+17029196964" className="text-foreground/75 hover:text-gold">24/7 Concierge · (702) 919-6964</a></li>
             <li><span className="text-foreground/75">Las Vegas · Worldwide</span></li>
