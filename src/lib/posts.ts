@@ -127,7 +127,7 @@ export const posts = defaultPosts;
 // Lightweight in-app notification queue. When Devereaux publishes a post,
 // every locally-tracked subscriber gets an entry queued — surfaced to the
 // user the next time they visit (e.g. via toast on the blog index).
-import { listSubscribers } from "./subscribers";
+import { getSubscribers } from "./subscribers";
 
 const NOTIF_KEY = "devereaux.journal.notifications.v1";
 
