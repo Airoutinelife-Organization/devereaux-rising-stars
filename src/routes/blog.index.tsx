@@ -21,6 +21,8 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function Blog() {
+  const [posts, setPosts] = useState<Post[]>(defaultPosts);
+  useEffect(() => { setPosts(getAllPosts()); }, []);
   const [featured, ...rest] = posts;
   return (
     <>
