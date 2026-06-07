@@ -1,7 +1,7 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Clock } from "lucide-react";
-import { getPost, defaultPosts, type Post } from "@/lib/posts";
+import { getAllPosts, getPost, defaultPosts, type Post } from "@/lib/posts";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
 
