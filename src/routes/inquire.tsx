@@ -50,6 +50,7 @@ function Inquire() {
           <ul className="mt-10 space-y-5 text-sm">
             <li className="flex gap-4"><Phone className="size-5 text-gold mt-0.5" /><div><div className="eyebrow">24/7 Concierge</div><a href="tel:+17029196964" className="text-foreground/85 hover:text-gold">(702) 919-6964</a></div></li>
             <li className="flex gap-4"><Mail className="size-5 text-gold mt-0.5" /><div><div className="eyebrow">Email</div><a href="mailto:booking@devereauxenigma.com" className="text-foreground/85 hover:text-gold">booking@devereauxenigma.com</a></div></li>
+            <li className="flex gap-4"><Mail className="size-5 text-gold mt-0.5" /><div><div className="eyebrow">General Inquiries</div><a href="mailto:gb@devereauxrising.com" className="text-foreground/85 hover:text-gold">gb@devereauxrising.com</a></div></li>
             <li className="flex gap-4"><MapPin className="size-5 text-gold mt-0.5" /><div><div className="eyebrow">Home Base</div><span className="text-foreground/85">Las Vegas · Nevada</span></div></li>
             <li className="flex gap-4"><Calendar className="size-5 text-gold mt-0.5" /><div><div className="eyebrow">Coverage</div><span className="text-foreground/85">North America · Europe · Asia · The Gulf</span></div></li>
           </ul>
