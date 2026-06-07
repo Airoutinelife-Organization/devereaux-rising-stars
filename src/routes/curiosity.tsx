@@ -48,7 +48,7 @@ function Curiosity() {
                     <Icon className="size-4 text-gold" />
                     <span className="eyebrow text-gold">{c.kind}</span>
                     <span className="ml-auto text-[0.65rem] tracking-widest uppercase text-muted-foreground">
-                      {new Date(c.added).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+                      {new Date(c.added).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}
                     </span>
                   </div>
                   <h3 className="font-display text-2xl leading-snug">{c.title}</h3>

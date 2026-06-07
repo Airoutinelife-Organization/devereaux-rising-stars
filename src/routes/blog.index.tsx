@@ -53,7 +53,7 @@ function Blog() {
                 <h2 className="mt-4 font-display text-4xl md:text-5xl group-hover:text-gold-gradient transition">{featured.title}</h2>
                 <p className="mt-5 text-foreground/75 leading-relaxed">{featured.excerpt}</p>
                 <div className="mt-6 flex items-center gap-4 text-xs text-muted-foreground tracking-widest uppercase">
-                  <span>{new Date(featured.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+                  <span>{new Date(featured.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>
                   <span className="flex items-center gap-1.5"><Clock className="size-3" />{featured.readMinutes} min</span>
                 </div>
               </div>
