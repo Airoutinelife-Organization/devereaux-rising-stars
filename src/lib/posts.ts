@@ -8,7 +8,7 @@ export interface Post {
   body: string[];
 }
 
-export const posts: Post[] = [
+export const defaultPosts: Post[] = [
   {
     slug: "the-cathedral-and-the-card-trick",
     title: "The Cathedral & The Card Trick",
@@ -63,6 +63,107 @@ export const posts: Post[] = [
   },
 ];
 
+const LS_KEY = "devereaux.journal.posts.v1";
+
+export function loadLocalPosts(): Post[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(LS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Post[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalPosts(list: Post[]) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(LS_KEY, JSON.stringify(list));
+}
+
+export function slugify(s: string): string {
+  return s
+    .toLowerCase()
+    .trim()
+    .replace(/['"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+export function estimateReadMinutes(body: string[]): number {
+  const words = body.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+export function getAllPosts(): Post[] {
+  const local = loadLocalPosts();
+  const all = [...local, ...defaultPosts.filter((d) => !local.some((l) => l.slug === d.slug))];
+  return all.sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
 export function getPost(slug: string): Post | undefined {
-  return posts.find((p) => p.slug === slug);
+  return getAllPosts().find((p) => p.slug === slug);
+}
+
+export function upsertLocalPost(post: Post) {
+  const local = loadLocalPosts();
+  const idx = local.findIndex((p) => p.slug === post.slug);
+  if (idx >= 0) local[idx] = post;
+  else local.unshift(post);
+  saveLocalPosts(local);
+  notifySubscribersOfNewPost(post);
+}
+
+export function deleteLocalPost(slug: string) {
+  saveLocalPosts(loadLocalPosts().filter((p) => p.slug !== slug));
+}
+
+// Backwards compat — anything still importing `posts` gets the default set
+// (server-side render). Client components should call getAllPosts().
+export const posts = defaultPosts;
+
+// Lightweight in-app notification queue. When Devereaux publishes a post,
+// every locally-tracked subscriber gets an entry queued — surfaced to the
+// user the next time they visit (e.g. via toast on the blog index).
+import { listSubscribers } from "./subscribers";
+
+const NOTIF_KEY = "devereaux.journal.notifications.v1";
+
+interface PostNotification {
+  slug: string;
+  title: string;
+  date: string;
+  notifiedAt: string;
+  recipientCount: number;
+}
+
+function notifySubscribersOfNewPost(post: Post) {
+  if (typeof window === "undefined") return;
+  try {
+    const subs = listSubscribers();
+    const existing: PostNotification[] = JSON.parse(
+      window.localStorage.getItem(NOTIF_KEY) || "[]",
+    );
+    existing.unshift({
+      slug: post.slug,
+      title: post.title,
+      date: post.date,
+      notifiedAt: new Date().toISOString(),
+      recipientCount: subs.length,
+    });
+    window.localStorage.setItem(NOTIF_KEY, JSON.stringify(existing.slice(0, 50)));
+  } catch {
+    /* no-op */
+  }
+}
+
+export function listPostNotifications(): PostNotification[] {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(window.localStorage.getItem(NOTIF_KEY) || "[]");
+  } catch {
+    return [];
+  }
 }
