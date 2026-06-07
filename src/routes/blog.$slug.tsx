@@ -73,7 +73,7 @@ function PostPage() {
           <span className="eyebrow text-gold">{post.category}</span>
           <h1 className="mt-4 font-display text-5xl md:text-6xl leading-[1.02]">{post.title}</h1>
           <div className="mt-6 flex items-center gap-5 text-xs tracking-widest uppercase text-muted-foreground">
-            <span>{new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+            <span>{new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>
             <span className="flex items-center gap-1.5"><Clock className="size-3" /> {post.readMinutes} min</span>
           </div>
 
