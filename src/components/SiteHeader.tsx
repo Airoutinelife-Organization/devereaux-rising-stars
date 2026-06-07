@@ -38,7 +38,7 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      <header className={`fixed top-8 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "bg-ink/85 backdrop-blur-xl border-b border-border" : "bg-transparent"}`}>
+      <header className={`fixed top-0 lg:top-8 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "bg-ink/85 backdrop-blur-xl border-b border-border" : "bg-transparent"}`}>
         <div className="container-luxe flex items-center justify-between h-20">
           <Link to="/" className="flex items-center gap-3 group">
             <svg viewBox="0 0 60 60" className="h-9 w-9 text-gold" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
