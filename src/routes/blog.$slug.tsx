@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Clock } from "lucide-react";
 import { getAllPosts, getPost, defaultPosts, type Post } from "@/lib/posts";
 import { SubscribeForm } from "@/components/SubscribeForm";
-import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
+import headshot from "@/assets/devereaux-headshot.jpg";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:title", content: p.title },
         { property: "og:description", content: p.excerpt },
-        { property: "og:image", content: headshot.url },
+        { property: "og:image", content: headshot },
         { property: "og:url", content: `/blog/${p.slug}` },
         { property: "article:published_time", content: p.date },
         { property: "article:section", content: p.category },
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
           description: p.excerpt,
           author: { "@type": "Person", name: "Devereaux" },
           datePublished: p.date,
-          image: headshot.url,
+          image: headshot,
         }),
       }],
     };

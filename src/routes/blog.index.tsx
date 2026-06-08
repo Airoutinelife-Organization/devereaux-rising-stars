@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Clock } from "lucide-react";
 import { defaultPosts, getAllPosts, type Post } from "@/lib/posts";
 import { SubscribeForm } from "@/components/SubscribeForm";
-import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
+import headshot from "@/assets/devereaux-headshot.jpg";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/blog/")({
       { name: "description", content: "Dispatches from Devereaux on the sacred mechanics of magic, the theology of wonder, and what AI is quietly learning from mentalists." },
       { property: "og:title", content: "The Devereaux Journal" },
       { property: "og:description", content: "Magic, theology, and AI — secrets shared from the magician's table." },
-      { property: "og:image", content: headshot.url },
+      { property: "og:image", content: headshot },
       { property: "og:url", content: "/blog" },
     ],
     links: [{ rel: "canonical", href: "/blog" }],
@@ -46,7 +46,7 @@ function Blog() {
           <Link to="/blog/$slug" params={{ slug: featured.slug }} className="group block border-hairline overflow-hidden">
             <div className="grid md:grid-cols-2">
               <div className="aspect-[4/3] md:aspect-auto overflow-hidden">
-                <img src={headshot.url} alt={featured.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={headshot} alt={featured.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-10 md:p-14 flex flex-col justify-center">
                 <span className="eyebrow text-gold">{featured.category} · Featured</span>

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, MapPin, Calendar, Check, Phone } from "lucide-react";
 import { toast } from "sonner";
-import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
+import headshot from "@/assets/devereaux-headshot.jpg";
 
 export const Route = createFileRoute("/inquire")({
   head: () => ({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/inquire")({
       { name: "description", content: "Request availability for Devereaux's mentalism and close-up magic at your private estate, gala, wedding or corporate event in Las Vegas or worldwide." },
       { property: "og:title", content: "Reserve a Date with Devereaux" },
       { property: "og:description", content: "Inquire about private bookings — Las Vegas and worldwide." },
-      { property: "og:image", content: headshot.url },
+      { property: "og:image", content: headshot },
       { property: "og:url", content: "/inquire" },
     ],
     links: [{ rel: "canonical", href: "/inquire" }],

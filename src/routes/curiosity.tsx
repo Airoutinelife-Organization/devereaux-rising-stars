@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Film, BookOpen, Music, Image as ImageIcon, Quote, ExternalLink } from "lucide-react";
 import { curiosities, type CuriosityKind } from "@/lib/curiosities";
-import cigar from "@/assets/devereaux-cigar.jpg.asset.json";
+import cigar from "@/assets/devereaux-cigar.jpg";
 
 export const Route = createFileRoute("/curiosity")({
   head: () => ({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/curiosity")({
       { name: "description", content: "A rotating cabinet of things Devereaux finds wonderful: videos, articles, music, and unfashionable opinions. Updated whenever something extraordinary crosses his desk." },
       { property: "og:title", content: "The Curiosity Corner of Devereaux" },
       { property: "og:description", content: "Videos, articles, music, and miracles worth your attention." },
-      { property: "og:image", content: cigar.url },
+      { property: "og:image", content: cigar },
       { property: "og:url", content: "/curiosity" },
     ],
     links: [{ rel: "canonical", href: "/curiosity" }],

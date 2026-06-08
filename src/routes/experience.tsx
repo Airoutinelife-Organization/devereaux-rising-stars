@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
-import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
-import gala from "@/assets/devereaux-gala.jpg.asset.json";
-import expo from "@/assets/devereaux-expo.jpg.asset.json";
+import headshot from "@/assets/devereaux-headshot.jpg";
+import gala from "@/assets/devereaux-gala.jpg";
+import expo from "@/assets/devereaux-expo.jpg";
 
 export const Route = createFileRoute("/experience")({
   head: () => ({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/experience")({
       { name: "description", content: "Strolling close-up magic, salon mentalism and private séances — sophisticated entertainment for private estates, galas, and corporate events worldwide." },
       { property: "og:title", content: "The Experience — Devereaux" },
       { property: "og:description", content: "Three sophisticated formats for the world's most discerning hosts." },
-      { property: "og:image", content: gala.url },
+      { property: "og:image", content: gala },
       { property: "og:url", content: "/experience" },
     ],
     links: [{ rel: "canonical", href: "/experience" }],
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/experience")({
 const offerings = [
   {
     name: "Strolling Close-Up",
-    img: gala.url,
+    img: gala,
     duration: "1–3 hours · Up to 200 guests",
     price: "From $4,500",
     desc: "Devereaux moves through your reception with the easy presence of a guest who happens to be a sorcerer. Small miracles for small groups, repeated all evening — borrowed rings, signed cards, watches that vanish from one wrist and reappear on another.",
@@ -30,7 +30,7 @@ const offerings = [
   },
   {
     name: "Salon Mentalism",
-    img: expo.url,
+    img: expo,
     duration: "35–55 minutes · 12 to 60 seated guests",
     price: "From $8,500",
     desc: "A seated, theatrical experience. Devereaux works without props, without confederates, and (he insists) without supernatural assistance. Your guests will disagree with him on the last point.",
@@ -38,7 +38,7 @@ const offerings = [
   },
   {
     name: "The Private Séance",
-    img: headshot.url,
+    img: headshot,
     duration: "By invitation · 6 to 14 guests",
     price: "On application",
     desc: "An after-hours ceremony, scripted for the host and the host alone. Conducted by candlelight in a room of your choosing. NDA-bound. Photographs forbidden. Conversations encouraged.",

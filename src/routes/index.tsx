@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Sparkles, Quote } from "lucide-react";
-import heroVideo from "@/assets/hero-loop.mp4.asset.json";
-import headshot from "@/assets/devereaux-headshot.jpg.asset.json";
-import enigma from "@/assets/devereaux-enigma.jpg.asset.json";
-import bar from "@/assets/devereaux-bar.jpg.asset.json";
-import gala from "@/assets/devereaux-gala.jpg.asset.json";
-import cards from "@/assets/devereaux-cards.jpg.asset.json";
+import heroVideo from "@/assets/hero-loop.mp4";
+import headshot from "@/assets/devereaux-headshot.jpg";
+import enigma from "@/assets/devereaux-enigma.jpg";
+import bar from "@/assets/devereaux-bar.jpg";
+import gala from "@/assets/devereaux-gala.jpg";
+import cards from "@/assets/devereaux-cards.jpg";
 import { SubscribeForm } from "@/components/SubscribeForm";
 
 export const Route = createFileRoute("/")({
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Sophisticated mentalism and close-up magic by Devereaux. Booking private estates, galas, and luxury corporate events worldwide from Las Vegas." },
       { property: "og:title", content: "The Devereaux Enigma — Las Vegas Mentalist" },
       { property: "og:description", content: "An evening of impossible things, performed with discretion. Las Vegas. Booking worldwide." },
-      { property: "og:image", content: headshot.url },
+      { property: "og:image", content: headshot },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -30,12 +30,12 @@ function HomePage() {
       <section className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <video
-            src={heroVideo.url}
+            src={heroVideo}
             autoPlay
             loop
             muted
             playsInline
-            poster={headshot.url}
+            poster={headshot}
             className="w-full h-full object-cover"
             aria-hidden
           />
@@ -77,7 +77,7 @@ function HomePage() {
       <section className="py-24 border-t border-border">
         <div className="container-luxe grid md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-5">
-            <img src={enigma.url} alt="Devereaux performing close-up magic at a luxury event" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+            <img src={enigma} alt="Devereaux performing close-up magic at a luxury event" className="w-full aspect-[4/3] object-cover" loading="lazy" />
           </div>
           <div className="md:col-span-7">
             <span className="eyebrow">The Devereaux Enigma</span>
@@ -118,9 +118,9 @@ function HomePage() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { title: "Strolling Close-Up", img: cards.url, copy: "Devereaux moves between your guests like a rumor — leaving cards in wallets, signatures in sealed envelopes, and quiet hysteria in his wake." },
-              { title: "Salon Mentalism", img: gala.url, copy: "A seated, intimate experience for 12 to 60. Thirty-five minutes that your guests will misremember, retell, and exaggerate for years." },
-              { title: "The Private Séance", img: bar.url, copy: "An after-hours ceremony for the most discerning hosts. By invitation, by candlelight, and entirely off the record." },
+              { title: "Strolling Close-Up", img: cards, copy: "Devereaux moves between your guests like a rumor — leaving cards in wallets, signatures in sealed envelopes, and quiet hysteria in his wake." },
+              { title: "Salon Mentalism", img: gala, copy: "A seated, intimate experience for 12 to 60. Thirty-five minutes that your guests will misremember, retell, and exaggerate for years." },
+              { title: "The Private Séance", img: bar, copy: "An after-hours ceremony for the most discerning hosts. By invitation, by candlelight, and entirely off the record." },
             ].map((item) => (
               <article key={item.title} className="group relative overflow-hidden border-hairline">
                 <div className="aspect-[4/5] overflow-hidden">
