@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "devereaux-rising-stars",
+  "compatibility_date": "2026-06-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./dist/server/server.js",
+  "observability": {
+    "enabled": true
+  }
+}
